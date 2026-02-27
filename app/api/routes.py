@@ -10,6 +10,7 @@ from app.schemas import (
     KnowledgeDocumentCreate,
     KnowledgeDocumentRead,
 )
+from app.services.embeddings import generate_embedding
 from app.services.rag import generate_contract
 
 router = APIRouter(prefix="/api/v1", tags=["rag-contracts"])
@@ -31,6 +32,7 @@ async def create_knowledge_document(
         source_type=payload.source_type,
         tags=",".join(payload.tags),
         content=payload.content,
+        embedding=generate_embedding(payload.content),
     )
     session.add(document)
     await session.commit()
